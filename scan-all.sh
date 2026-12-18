@@ -20,7 +20,7 @@ while :; do
   json=$(api "https://api.github.com/user/repos?affiliation=owner&visibility=all&per_page=100&page=$page") \
     || { echo "ERROR: repo listing failed"; exit 1; }
   n=$(jq length <<<"$json"); [ "$n" -eq 0 ] && break
-  while IFS= read -r l; do repos+=("$l"); done < <(jq -r '.[] | [.full_name, (if .private then "private" else "public" end), (.fork|tostring), (.archived|tostring), .default_branch] | @tsv' <<<"$json")
+  while IFS= read -r l; do repos+=("$l"); done < <(jq -r '.[] | [.full_name, (if .private then "private" else "public" end), (.fork|tostring), (.archived|tostring), .default_branch] | @tsv' <<<"$json" | grep -v -E "^kushalkumarghosh/repo-guard	")
   [ "$n" -lt 100 ] && break; page=$((page+1))
 done
 
@@ -31,7 +31,7 @@ SAPI='child_process|new Function\(|(^|[^a-zA-Z_.$])eval\(|String\.fromCharCode|a
 PYAPI='exec\(|__import__\(|b64decode|marshal\.loads|socket\.socket|subprocess'
 IOC=(-e 'splitLane' -e 'var NX,SX' -e '}(global,require)})()' -e 'x-payload-b64' -e '0x1eEf0849EDa15d87f64e51C73C8442Cf3c8bCEF3'
      -e 'q4FZkxX{!h,Sr3=@' -e 'y-p_>d$0B&@^1aQk' -e 'temp_auto_push' -e 'temp_interactive_push' -e 'branch_structure.json'
-     -e 'fa-solid.lkf' -e 'fa-solid-700.fml' -e 'node api.js' -e 'node ./api.js' -e 'node init' -e 'node initiate')
+     -e 'fa-solid.lkf' -e 'fa-solid-700.fml' -e 'node api.js' -e 'node ./api.js' -e 'node init' -e 'node initiate' -e 'getAddressTransactions' -e 'eth_getTransactionByHash' -e 'ethplorer' -e '0x87eeaf7a915e82e91c206a8d27621ae8f63eb1da' -e 'import utils.session' -e 'import utils.transport')
 CODE=('*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.tsx' '*.vue' '*.svelte' '*.json' '*.sh' '*.bat' '*.cmd' '*.ps1' '*.php' '*.html' '*.htm' '*.yml' '*.yaml' 'init' '*/init')
 EXCL=(':(exclude,glob)**/node_modules/**' ':(exclude)*.min.js' ':(exclude)*.min.css' ':(exclude)*.map'
       ':(exclude)*package-lock.json' ':(exclude)*yarn.lock' ':(exclude)*pnpm-lock.yaml' ':(exclude)*.md' ':(exclude)*.txt')
